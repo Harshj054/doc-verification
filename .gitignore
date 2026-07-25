@@ -1,0 +1,33 @@
+# env
+.env
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# node
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# The source tender PDF. Page 2 carries an explicit non-distribution clause:
+# TRTI's property, not to be copied or recorded on any medium without written
+# permission. Keep it local. Remove this line only if you have that permission
+# and the repository is private.
+doc/
+
+# uploaded documents and generated artefacts — never commit citizen data
+data/uploads/*
+!data/uploads/.gitkeep
+data/heatmaps/
+
+# editor
+.vscode/
+.idea/
+.DS_Store

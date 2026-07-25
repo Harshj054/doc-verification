@@ -1,0 +1,348 @@
+/* Officer sign-in.
+ *
+ * Split like a certificate: security-printed border on one side, the fill-in
+ * area on the other. Palette taken from Indian government document printing —
+ * official navy ink, certificate stock, and seal red used exactly once.
+ *
+ * Scoped under .login- so nothing here collides with the app shell.
+ */
+
+.login {
+  --l-ground: #0e1a33; /* deep official navy */
+  --l-panel: #14213c;
+  --l-paper: #fcfbf8; /* certificate stock, not cream */
+  --l-engrave: #2e4a7d; /* engraved steel blue */
+  --l-seal: #9b2c2c; /* the one accent */
+  --l-dim: #8a98b8;
+
+  --l-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: var(--l-paper);
+  overflow: auto;
+}
+
+/* ------------------------------------------------------- engraved side -- */
+
+.login-seal {
+  position: relative;
+  background: var(--l-ground);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px clamp(32px, 5vw, 76px);
+  overflow: hidden;
+}
+
+/* The medallion sits right of the type; this keeps the type side clean and
+   lets the engraving surface as it moves right. */
+.login-seal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(14, 26, 51, 0.97) 0%,
+    rgba(14, 26, 51, 0.9) 32%,
+    rgba(14, 26, 51, 0.42) 62%,
+    rgba(14, 26, 51, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+.login-guilloche {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* px, not ch — ch here resolves against the inherited 15px body font, not the
+   44px display face, which crushes the column to ~225px. */
+.login-seal-body {
+  position: relative;
+  z-index: 1;
+  max-width: 30rem;
+}
+
+/* Bilingual identity, stacked the way Maharashtra government mastheads are. */
+.login-eyebrow {
+  margin: 0 0 30px;
+  padding-left: 15px;
+  position: relative;
+  line-height: 1.5;
+}
+
+/* The seal mark — one of only two places the red is spent. */
+.login-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: var(--l-seal);
+}
+
+.login-eyebrow .mr {
+  display: block;
+  font-size: 14px;
+  color: #c3cee4;
+}
+
+.login-eyebrow .en {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--l-dim);
+}
+
+.login-institute {
+  font-family: var(--l-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+
+.login-institute-mr {
+  font-size: 15px;
+  color: #b9c4dc;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.login-rule {
+  border: 0;
+  border-top: 1px solid rgba(122, 163, 224, 0.4);
+  width: 96px;
+  margin: 30px 0;
+}
+
+.login-purpose {
+  font-family: var(--l-serif);
+  font-size: 18px;
+  line-height: 1.45;
+  color: #dde4f1;
+  margin: 0;
+}
+
+.login-ref {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: rgba(138, 152, 184, 0.65);
+  margin: 0;
+  padding-top: 40px;
+}
+
+/* ----------------------------------------------------------- paper side -- */
+
+.login-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px clamp(24px, 4vw, 64px);
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-heading {
+  font-family: var(--l-serif);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+  color: var(--l-ground);
+}
+
+.login-sub {
+  color: #5a6076;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 30px;
+}
+
+.login-form-inner .field {
+  margin-bottom: 18px;
+}
+
+.login-form-inner input[type="text"],
+.login-form-inner input[type="password"] {
+  padding: 11px 13px;
+  border: 1px solid #cdc9be;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+.login-form-inner input:focus {
+  outline: none;
+  border-color: var(--l-engrave);
+  box-shadow: 0 0 0 3px rgba(46, 74, 125, 0.13);
+}
+
+.login-password {
+  position: relative;
+  display: flex;
+}
+
+.login-password input {
+  padding-right: 66px !important;
+}
+
+.login-reveal {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #5a6076;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.login-reveal:hover {
+  color: var(--l-ground);
+  background: #f1efe9;
+}
+
+.login-error {
+  color: var(--l-seal);
+  background: #fbeceb;
+  border-left: 3px solid var(--l-seal);
+  padding: 10px 13px;
+  font-size: 13.5px;
+  margin: 0 0 18px;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 12px 18px;
+  background: var(--l-ground);
+  color: #fff;
+  border: 1px solid var(--l-ground);
+  border-radius: 2px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.login-submit:hover:not(:disabled) {
+  background: #1b2c50;
+}
+
+.login-submit:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------- prototype note -- */
+
+.login-demo {
+  margin-top: 30px;
+  border: 1px dashed #cdc9be;
+  padding: 16px 18px;
+  background: #f7f5f0;
+}
+
+.login-demo-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8a8577;
+  margin: 0 0 10px;
+}
+
+.login-demo dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+}
+
+.login-demo dt {
+  color: #5a6076;
+}
+
+.login-demo dd {
+  margin: 0;
+  font-family: var(--mono);
+  color: var(--l-ground);
+  user-select: all; /* click once to select the whole value */
+}
+
+.login-demo-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #6f6a5d;
+  margin: 0;
+}
+
+.login-public {
+  margin: 26px 0 0;
+  font-size: 13px;
+  color: #5a6076;
+}
+
+.login-public a {
+  color: var(--l-engrave);
+}
+
+/* ------------------------------------------------------------ responsive -- */
+
+@media (max-width: 860px) {
+  .login {
+    position: static;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+  }
+
+  .login-seal {
+    padding: 44px 28px 38px;
+    min-height: 300px;
+  }
+
+  .login-seal-body {
+    max-width: none;
+  }
+
+  .login-ref {
+    padding-top: 26px;
+  }
+
+  .login-form-side {
+    padding: 40px 28px 64px;
+  }
+
+  .login-form-inner {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-submit,
+  .login-form-inner input {
+    transition: none;
+  }
+}

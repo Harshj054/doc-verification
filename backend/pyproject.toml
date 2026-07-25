@@ -1,0 +1,31 @@
+[project]
+name = "trti-backend"
+version = "0.1.0"
+description = "Backend for the TRTI caste validity verification prototype"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.34,<1.0",
+    "sqlalchemy>=2.0.36,<2.1",
+    "psycopg[binary]>=3.2.10,<4.0",   # 3.2.10 is the first with cp314 wheels
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "email-validator>=2.0",           # pydantic EmailStr
+    "httpx>=0.28,<1.0",
+    "python-multipart>=0.0.20",
+    "qrcode[pil]>=8.0",
+    "reportlab>=4.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

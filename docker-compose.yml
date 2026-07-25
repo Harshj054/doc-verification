@@ -1,0 +1,80 @@
+# Infrastructure for the TRTI verification prototype.
+#
+# Backend and frontend deliberately run on the host (hot reload while building).
+# Everything they depend on runs here.
+#
+#   docker compose up -d
+#
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: trti-db
+    environment:
+      POSTGRES_USER: trti
+      POSTGRES_PASSWORD: trti
+      POSTGRES_DB: trti
+    # 5433 on the host: 5432 is occupied by an unrelated project's container.
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trti -d trti"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    container_name: trti-adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Real IPFS node, running offline (no public DHT announce).
+  # 5001 = HTTP API we upload through, 8080 = gateway for retrieval.
+  ipfs:
+    image: ipfs/kubo:v0.29.0
+    container_name: trti-ipfs
+    environment:
+      IPFS_PROFILE: server
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs-data:/data/ipfs
+    healthcheck:
+      test: ["CMD", "ipfs", "id"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Stands in for the Hyperledger service (teammate A) until it exists.
+  chain-stub:
+    build:
+      context: ./stubs
+      dockerfile: Dockerfile
+    container_name: trti-chain-stub
+    command: uvicorn chain_stub:app --host 0.0.0.0 --port 9001
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./stubs:/srv
+
+  # Stands in for the OCR / document-verification service (teammate B).
+  verify-stub:
+    build:
+      context: ./stubs
+      dockerfile: Dockerfile
+    container_name: trti-verify-stub
+    command: uvicorn verify_stub:app --host 0.0.0.0 --port 9002
+    ports:
+      - "9002:9002"
+    volumes:
+      - ./stubs:/srv
+
+volumes:
+  db-data:
+  ipfs-data:
